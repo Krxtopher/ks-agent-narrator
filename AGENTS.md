@@ -6,6 +6,17 @@ Notes for coding agents: how to set Agent Narrator up for a user, and how to wor
 
 Follow these steps when a user asks you to install or set up the narrator. Setup changes the user's app settings, so show them what it will do and get their OK first. Never ask for, print or handle an API key.
 
+### Keep the user posted
+
+Setup takes a few minutes and changes things on the user's computer, so talk them through it as you go. Updates should be frequent, friendly, calm and reassuring, written in plain words rather than jargon. The user should always know what's happening and feel that it's going well.
+
+- **Before each step**, say in a sentence what you're about to do and why, in everyday terms. For example: "Next I'll install the narrator program itself. It's a one-time download of a few hundred MB, so it may take a minute."
+- **After each step**, say that it's done and that it worked. For example: "The narrator is installed." If the step told you something useful, like which apps it found or that an audio player is already there, mention that too.
+- **When something goes wrong**, say what happened and what you'll try next, without alarm. For example: "That didn't work because the narrator command isn't on your PATH yet. That's normal after a fresh install, so I'll call it by its full location instead." Then say whether the fix worked.
+- **When something changes on their computer**, say what it is and why: a program installed, an app's settings updated (and backed up), a voice model downloaded, a key saved in the Keychain.
+
+Keep each update to a sentence or two, and leave out command output unless the user needs it to decide something.
+
 1. **Check the platform.** Agent Narrator supports macOS only for now. If `uname` doesn't print `Darwin`, tell the user and stop.
 
 2. **Check for uv** with `uv --version`. If it's missing, ask before installing it with `brew install uv` (or `curl -LsSf https://astral.sh/uv/install.sh | sh` if there's no Homebrew).
@@ -18,7 +29,7 @@ Follow these steps when a user asks you to install or set up the narrator. Setup
 
    If `ks-agent-narrate` then isn't found, it's in `~/.local/bin`: call it by that full path, and suggest the user runs `uv tool update-shell` for their own terminal.
 
-4. **Ask which engines they want**, unless they've said. Kokoro (local, offline, no account) is the default and needs nothing from them. Polly needs an AWS profile allowed to use Polly: list the profile names in `~/.aws/config` and let the user choose. Don't pick one yourself, and prefer a least-privilege profile over an admin or production one. ElevenLabs needs an API key, which the user types themselves (step 7).
+4. **Ask which engines they want**, unless they've said. Ask it as a multi-select question with each engine as its own option (Kokoro, Polly, ElevenLabs) so the user can tick any combination, and give each a one-line description. Don't offer a single-choice list of preset combinations. If they choose more than one, ask which should be the default for new conversations, or use Kokoro if it's among them. Kokoro (local, offline, no account) is the default and needs nothing from them. Polly needs an AWS profile allowed to use Polly: list the profile names in `~/.aws/config` and let the user choose. Don't pick one yourself, and prefer a least-privilege profile over an admin or production one. ElevenLabs needs an API key, which the user types themselves (step 7).
 
 5. **Preview the changes** and show the user the output. This changes nothing, but it reads the user's app settings, so it may also need to run outside your sandbox:
 
