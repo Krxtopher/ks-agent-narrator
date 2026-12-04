@@ -51,6 +51,10 @@ Desktop apps start MCP servers with a bare environment: a minimal PATH that hide
 
 Setup writes each app's settings file directly, backing it up first and keeping everything else in it. Apps start the narrator with `uvx`, pinned to Python 3.12, because the newest Python can be ahead of what Kokoro's speech model supports.
 
+Uninstall reverses setup with the same backup-first writes. It's one script that setup copies into each app's skill, so the steps that remove the narrator always come from the version that put it there. Fetching them from the repo later could get steps written for a newer version, and your apps' MCP servers aren't a safe source either, because `uvx` runs the latest code. The script needs only Python's standard library, so it works even after the `ks-agent-narrate` command is gone, and `ks-agent-narrate uninstall` runs the same file. Its list of apps and folders mirrors setup's, and a test keeps the two in step.
+
+It works out everything to remove before touching anything, so its dry run and its real run show the same list. It only removes what setup put there: a skill without setup's marker, or personalities and voices you made, stay unless you say otherwise. It removes the command last, because that's the program doing the removing. It doesn't clean uv's cache, because uv waits for every app running a `uvx` server to quit first, which would leave uninstall hanging. It tells you the command for later instead.
+
 ## Decisions worth knowing
 
 - **Kokoro is the default engine**, because it runs locally and needs no account. When you haven't picked an engine, the narrator says which one it's using and offers the others.

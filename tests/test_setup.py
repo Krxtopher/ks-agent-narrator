@@ -155,7 +155,13 @@ def test_skill_install_states(home):
     text = (code.skill_dir() / "SKILL.md").read_text()
     assert "name: ks-agent-narrator" in text and "`ks-agent-narrate doctor`" in text and "{doctor}" not in text
     assert "<" not in text  # no HTML-looking text anywhere (Quick rejects it)
+    script = code.skill_dir() / "scripts" / "uninstall.py"
+    assert script.read_text() == cl.uninstall_script()  # this version's own uninstall steps
+    assert "{uninstall}" not in text and f"{script} --dry-run`" in text
     assert cl.install_skill(code, "ks-agent-narrate doctor") == "current"
+    script.unlink()
+    assert cl.skill_state(code, "ks-agent-narrate doctor") == "outdated"
+    assert cl.install_skill(code, "ks-agent-narrate doctor") == "updated" and script.exists()
     assert cl.install_skill(code, "uvx ks-agent-narrate doctor") == "updated"
     (code.skill_dir() / "SKILL.md").write_text("---\nname: ks-agent-narrator\n---\nMy own.\n")
     assert cl.install_skill(code, "ks-agent-narrate doctor") == "foreign"

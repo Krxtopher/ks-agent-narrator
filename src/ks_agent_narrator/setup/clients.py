@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import shutil
 import sys
 import time
@@ -311,14 +312,40 @@ def entry_matches(entry: dict[str, Any] | None, command: ServerCommand) -> bool:
 # ─── The trigger skill ──────────────────────────────────────────────────────
 
 
-def skill_template() -> str:
+UNINSTALL_SCRIPT = Path("scripts") / "uninstall.py"
+
+
+def _skill_source() -> Path:
     from ks_agent_narrator import paths
 
-    return (paths.data_dir() / "skill" / SKILL_NAME / "SKILL.md").read_text(encoding="utf-8")
+    return paths.data_dir() / "skill" / SKILL_NAME
 
 
-def skill_text(doctor: str) -> str:
-    return skill_template().replace("{doctor}", doctor)
+def skill_template() -> str:
+    return (_skill_source() / "SKILL.md").read_text(encoding="utf-8")
+
+
+def uninstall_script() -> str:
+    """The uninstall script setup copies into the skill: this version's own
+    steps, so uninstalling never depends on what the repo looks like later."""
+    return (_skill_source() / UNINSTALL_SCRIPT).read_text(encoding="utf-8")
+
+
+def uninstall_hint(client: Client) -> str:
+    """How an agent runs the uninstall script from the client's skill folder.
+    uv is there whenever setup ran, and it supplies a Python if there's none."""
+    from ks_agent_narrator.setup.source import PYTHON, find_uvx
+
+    script = str(client.skill_dir() / UNINSTALL_SCRIPT)
+    uvx = find_uvx()
+    uv = Path(uvx).with_name("uv") if uvx else None
+    if uv and uv.exists():
+        return shlex.join([str(uv), "run", "--no-project", "--python", PYTHON, script])
+    return shlex.join(["python3", script])
+
+
+def skill_text(doctor: str, uninstall: str = "") -> str:
+    return skill_template().replace("{doctor}", doctor).replace("{uninstall}", uninstall)
 
 
 def skill_state(client: Client, doctor: str) -> str:
@@ -333,7 +360,9 @@ def skill_state(client: Client, doctor: str) -> str:
     text = f.read_text(encoding="utf-8", errors="replace")
     if MANAGED_MARK not in text:
         return "foreign"
-    return "current" if text == skill_text(doctor) else "outdated"
+    script = d / UNINSTALL_SCRIPT
+    same_script = script.exists() and script.read_text(encoding="utf-8", errors="replace") == uninstall_script()
+    return "current" if same_script and text == skill_text(doctor, uninstall_hint(client)) else "outdated"
 
 
 def install_skill(client: Client, doctor: str, *, dry_run: bool = False) -> str:
@@ -342,6 +371,7 @@ def install_skill(client: Client, doctor: str, *, dry_run: bool = False) -> str:
         return state
     if not dry_run:
         d = client.skill_dir()
-        d.mkdir(parents=True, exist_ok=True)
-        write_atomic(d / "SKILL.md", skill_text(doctor), default_mode=0o644)
+        (d / UNINSTALL_SCRIPT).parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(d / UNINSTALL_SCRIPT, uninstall_script(), default_mode=0o644)
+        write_atomic(d / "SKILL.md", skill_text(doctor, uninstall_hint(client)), default_mode=0o644)
     return "installed" if state == "missing" else "updated"

@@ -58,7 +58,7 @@ You need a Mac with [Homebrew](https://brew.sh). Setup installs anything else it
 
 - **Add an engine later.** Run `ks-agent-narrate setup` again and choose it when asked which engines you want.
 - **Something not working?** Run `ks-agent-narrate doctor`. It checks everything and tells you how to fix each problem.
-- **Uninstall.** See [Removing the narrator](docs/troubleshooting.md#removing-the-narrator).
+- **Uninstall.** Tell your coding agent "Uninstall the narrator". It shows you what it will remove and asks first. Or run `ks-agent-narrate uninstall` in Terminal. See [Removing the narrator](docs/troubleshooting.md#removing-the-narrator).
 
 ## How to use
 

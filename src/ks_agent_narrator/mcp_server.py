@@ -30,7 +30,10 @@ Speaks aloud on the user's computer. When the user asks you to narrate, talk,
 speak out loud, or use the narrator, call narrator_start once, then follow the
 rules it returns for the rest of the conversation. Speak with narrator_speak;
 end every turn with a narrator_speak call that sets final=true. If the user
-asks for quiet, call narrator_stop."""
+asks for quiet, call narrator_stop. If the user asks to uninstall the narrator
+and you have no ks-agent-narrator skill to follow, tell them to ask a coding
+agent they set the narrator up in, such as Claude Code, to uninstall it, or to
+run the narrator's uninstall command in Terminal."""
 
 
 def tools() -> list[dict[str, Any]]:

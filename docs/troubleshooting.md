@@ -72,7 +72,40 @@ Setup changes these app files:
 
 ## Removing the narrator
 
-There's no uninstall command yet, so these steps do it by hand. Do the first step for each app you connected, and the rest once.
+The easiest way is to ask. In a coding agent you set the narrator up in, such as Claude Code, Kiro, Codex or Cursor, say:
+
+> Uninstall the narrator
+
+The narrator's skill takes it from there. It shows you what it will remove, asks before removing anything, and tells you which apps to restart. It uses the uninstall steps that came with your copy, so they always match what setup did, even if the narrator has changed since.
+
+You can also do it in Terminal. Preview it first; this changes nothing:
+
+```bash
+ks-agent-narrate uninstall --dry-run
+```
+
+Then run it for real. It shows the same list and asks before it changes anything:
+
+```bash
+ks-agent-narrate uninstall
+```
+
+Either way, it takes the narrator out of each app's settings (saving a backup of each file first, as setup does) and deletes the skill setup wrote. A skill setup didn't write is left alone. It deletes your ElevenLabs key from the Keychain, the narrator's settings and its cache, including Kokoro's voice model. Last, it removes the `ks-agent-narrate` command itself. Restart the apps it lists afterwards. In Amazon Quick, remove the narrator from the MCP settings yourself.
+
+If your settings folder holds personalities or voices you made, uninstall asks whether to delete them too, and keeps them unless you say yes. Run it again whenever you like: it only removes what's left.
+
+uv keeps cached copies of the narrator that your apps ran. To free that space too, quit your AI apps (uv waits until nothing is using its cache), then run `uv cache clean ks-agent-narrator`.
+
+Options:
+
+- `--settings keep` keeps `~/.config/ks-agent-narrator`, in case you come back. `--settings remove` deletes it without asking.
+- `--keep-key` leaves your ElevenLabs key in the Keychain.
+- `--keep-command` leaves the `ks-agent-narrate` command installed.
+- `--clients kiro,cursor` takes the narrator out of just those apps. The keys are the same as setup's.
+
+### By hand
+
+If the command and the skills are already gone, these steps do the same thing. Do the first step for each app you connected, and the rest once.
 
 1. In each app's settings file (table above), delete the `ks-agent-narrator` entry under `mcpServers` (in Codex, the `[mcp_servers.ks-agent-narrator]` section), or restore the backup setup left next to the file. Delete the app's `ks-agent-narrator` skill folder. In Amazon Quick, remove it from the MCP settings. Then restart the app.
 

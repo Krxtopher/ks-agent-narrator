@@ -47,6 +47,22 @@ Keep each update to a sentence or two, and leave out command output unless the u
 
 9. **If something failed**, run `ks-agent-narrate doctor` (no flags) and follow the fixes it prints. Running setup again with the same approved flags is safe: apps already set up are left as they are.
 
+## Removing Agent Narrator
+
+When a user asks you to uninstall or remove the narrator, use the steps from their own install, not this repo's, which may have moved on since they set it up. If your app has the ks-agent-narrator skill, follow its "Uninstalling" section: it runs the uninstall script that setup copied in next to it. Otherwise use the user's installed command, as below, and keep them posted as you would during setup.
+
+1. **Preview the removal** and show the user the list. This changes nothing, but it reads the user's app settings and the Keychain, so it may need to run outside your sandbox:
+
+   ```bash
+   ks-agent-narrate uninstall --dry-run
+   ```
+
+   If the command says `uninstall` isn't a choice, their copy predates it: follow the by-hand steps in [docs/troubleshooting.md](docs/troubleshooting.md#by-hand) instead. By default it removes the narrator from every app that has it, its skills, the ElevenLabs key, the settings and cache folders, and the `ks-agent-narrate` command itself. If the user's settings folder holds personalities or voices they made, the preview names them and keeps the folder. Ask the user whether to delete them, and add `--settings remove` only if they say yes. `--keep-key`, `--keep-command` and `--clients <keys>` narrow it down when the user wants to keep something.
+
+2. **Run it for real** once the user agrees: the same flags plus `--yes`, without `--dry-run`, outside your sandbox. It removes the command last, so it's the final thing you run with it. If it reports a problem, it says how to fix it, and running it again only removes what's left.
+
+3. **Finish.** Pass on its list of apps to restart, and its notes, such as removing the narrator from Amazon Quick by hand or an `ELEVENLABS_API_KEY` still set in the user's shell profile. If you're running in one of those apps, the narrator's tools stay listed until that restart.
+
 ## Working on the code
 
 Agent Narrator is one Python package, `ks-agent-narrator`, in `src/ks_agent_narrator/`. [docs/how-it-works.md](docs/how-it-works.md) explains the design and the decisions behind it; read it before a change of any size, and update it when a decision changes.
@@ -55,7 +71,7 @@ Agent Narrator is one Python package, `ks-agent-narrator`, in `src/ks_agent_narr
 - `session.py`, `steering.py`, `tags.py`, `personalities.py` and `voices.py` are the core; `bus.py` is the shared speech queue; `playback.py` and `cold_open.py` play audio.
 - `engines/` holds one folder per engine, behind the interface in `engines/base.py`.
 - `setup/` is setup and doctor: `clients.py` knows each app's settings, `checks.py` runs doctor, `wizard.py` is the setup flow.
-- `data/` ships inside the package: personalities, shared steering rules and the trigger skill.
+- `data/` ships inside the package: personalities, shared steering rules and the trigger skill. The skill's `scripts/uninstall.py` is the uninstaller: setup copies it into each app's skill, and `ks-agent-narrate uninstall` runs it. Keep it standard-library only and Python 3.9 compatible, and keep its app list in step with `clients.py` (a test checks).
 
 Build and test with uv. git and uv must run outside the sandbox (it blocks `.git` and uv's cache), and so must the tests, which bind a Unix socket and use the audio device:
 

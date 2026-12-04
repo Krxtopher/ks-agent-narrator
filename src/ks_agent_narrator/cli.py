@@ -7,6 +7,7 @@
     ks-agent-narrate kokoro [download|status|stop]
     ks-agent-narrate setup        # interactive; flags let an agent run it
     ks-agent-narrate doctor       # re-run every check, with a fix for each failure
+    ks-agent-narrate uninstall    # undo setup; --dry-run previews it
     ks-agent-narrate mcp          # run the MCP server on stdio
 
 Exit codes mean something: 0 spoken (or queued with --background), 1 the
@@ -270,6 +271,19 @@ def cmd_setup(args: argparse.Namespace) -> int:
     return wizard.run(args)
 
 
+def run_uninstall(argv: list[str]) -> int:
+    """Runs the uninstall script that ships in the trigger skill, so the
+    command and the skill always remove things the same way. The script
+    parses its own flags (see `ks-agent-narrate uninstall --help`)."""
+    import importlib.util
+
+    script = paths.data_dir() / "skill" / "ks-agent-narrator" / "scripts" / "uninstall.py"
+    spec = importlib.util.spec_from_file_location("ks_agent_narrator_uninstall", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main(argv)
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     from ks_agent_narrator.setup import checks
 
@@ -344,6 +358,9 @@ def parser() -> argparse.ArgumentParser:
     setup.add_argument("--dry-run", action="store_true", help="Show what would change, change nothing")
     setup.set_defaults(func=cmd_setup)
 
+    # Listed for --help only: main() hands `uninstall` and its flags to the script.
+    sub.add_parser("uninstall", help="Remove the narrator from your apps and this computer (--dry-run previews it)")
+
     doctor = sub.add_parser("doctor", help="Check everything and explain how to fix each problem")
     doctor.add_argument("--json", action="store_true", help="Machine-readable output")
     doctor.set_defaults(func=cmd_doctor)
@@ -358,6 +375,12 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["uninstall"]:
+        try:
+            return run_uninstall(argv[1:])
+        except KeyboardInterrupt:
+            return 130
     args = parser().parse_args(argv)
     try:
         return args.func(args)
