@@ -19,7 +19,7 @@ If the ks-agent-narrator tools aren't available, or `narrator_start` reports a p
 
 When the user asks to uninstall or remove the narrator, use the uninstall script that came with this skill. It matches the version that set the narrator up, so don't fetch steps from anywhere else. Don't call the narrator tools while you do this.
 
-Keep the user posted in a calm, friendly way: before each step, say in a sentence what you're about to do; after it, say that it's done. If something goes wrong, say what happened, what you'll try next, and whether it worked.
+Keep the user posted in a calm, friendly way: before each step, say in a sentence what you're about to do; after it, say that it's done. If something goes wrong, say what happened, what you'll try next, and whether it worked. These updates are part of what the user asked for, so give them even if you normally keep your replies short.
 
 1. **Preview.** Tell the user you'll check what the narrator added to their computer, then run this. It changes nothing, but it reads their app settings and the Keychain, so run it outside your sandbox:
 
