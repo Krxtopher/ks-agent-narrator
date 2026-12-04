@@ -1,0 +1,1230 @@
+# Voice catalog for the ElevenLabs narrator.
+#
+# Each key is the voice's short name: lowercase, unique, and what personalities
+# list under `voices:` and what `voice:` in config.yaml can name. The user can
+# ask for a voice by its key, its full name, or its first name.
+#
+#   id:      ElevenLabs voice ID (https://elevenlabs.io/voice-library)
+#   name:    display name, spoken when introducing or offering the voice
+#   gender:  male | female | non-binary
+#   accent:  lowercase, as ElevenLabs labels it (british, american, australian,
+#            yorkshire, ...), optionally with a region in parentheses:
+#            "british (london)". Personalities use it to choose their idiom.
+#   notes:   one line on what the voice is good at
+#   age:     young | middle aged | old (optional)
+#   loudness, peak, gain_db: written by scripts/measure_loudness.py. gain_db is
+#            applied at playback so every voice sounds about equally loud.
+
+# Built from the public voices saved in the ElevenLabs library (Voice Library
+# and premade voices), which any account can use. Private voices, designed or
+# cloned, are left out because other users can't speak with them.
+
+bella:
+  id: hpp4J3VqNfWAUOO0d1Us
+  name: "Bella"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Professional, Bright, Warm"
+  loudness: -22.0
+  peak: -2.3
+  gain_db: -1.1
+
+bria:
+  id: yvKXvW0Wc0mZ0PUxyynr
+  name: "Bria"
+  gender: female
+  accent: american
+  age: young
+  notes: "Young and Soft"
+  loudness: -20.5
+  peak: -0.4
+  gain_db: -2.6
+
+claudia:
+  id: vHMylH8q68M5Wk9WkVr1
+  name: "Claudia Woods"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Bright & Quirky"
+  loudness: -24.3
+  peak: -2.5
+  gain_db: 1.2
+
+eryn:
+  id: DXFkLCBUTmvXpp2QwZjA
+  name: "Eryn"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "AI Assistant, Customer Service"
+  loudness: -25.7
+  peak: -6.8
+  gain_db: 2.6
+
+hope-clear:
+  id: zGjIP4SZlMnY9m93k97r
+  name: "Hope"
+  gender: female
+  accent: american
+  age: young
+  notes: "Clear, Relatable and Charismatic"
+  loudness: -20.2
+  peak: -0.4
+  gain_db: -2.9
+
+hope-bestie:
+  id: uYXf8XasLslADfZ2MB4u
+  name: "Hope"
+  gender: female
+  accent: american
+  age: young
+  notes: "Your conversational bestie"
+  loudness: -22.7
+  peak: -1.0
+  gain_db: -0.4
+
+jessica:
+  id: cgSgspJ2msm6clMCkdW9
+  name: "Jessica"
+  gender: female
+  accent: american
+  age: young
+  notes: "Playful, Bright, Warm"
+  loudness: -23.7
+  peak: -4.3
+  gain_db: 0.6
+
+laura:
+  id: FGY2WhTYpPnrIDTdsKH5
+  name: "Laura"
+  gender: female
+  accent: american
+  age: young
+  notes: "Enthusiast, Quirky Attitude"
+  loudness: -23.6
+  peak: -3.2
+  gain_db: 0.5
+
+lauren-friendly:
+  id: DODLEQrClDo8wCz460ld
+  name: "Lauren"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Friendly, Comforting and Soft"
+  loudness: -25.4
+  peak: -3.7
+  gain_db: 2.3
+
+matilda-agent:
+  id: vXdn3dxpDdZHARskOYfz
+  name: "Matilda"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Agent, Professional, Audiobook"
+  loudness: -26.0
+  peak: -5.2
+  gain_db: 2.9
+
+matilda-knowledgable:
+  id: XrExE9yKIg1WjnnlVkGX
+  name: "Matilda"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Knowledgable, Professional"
+  loudness: -22.3
+  peak: -2.2
+  gain_db: -0.8
+
+sally:
+  id: QQR3GZ3UayEj4j3Tr1pG
+  name: "Sally"
+  gender: female
+  accent: american
+  age: young
+  notes: "very realistic, superb"
+  loudness: -19.4
+  peak: -2.6
+  gain_db: -3.7
+
+sarah-approachable:
+  id: Nhs7eitvQWFTQBsf0yiT
+  name: "Sarah"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Approachable and Informative"
+  loudness: -20.5
+  peak: -1.2
+  gain_db: -2.6
+
+sarah-mature:
+  id: EXAVITQu4vr4xnSDxMaL
+  name: "Sarah"
+  gender: female
+  accent: american
+  age: young
+  notes: "Mature, Reassuring, Confident"
+  loudness: -19.7
+  peak: -2.0
+  gain_db: -3.4
+
+trinity-calm:
+  id: 2qfp6zPuviqeCOZIE9RZ
+  name: "Trinity"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Calm Female Sleep & Affirmation Voice"
+  loudness: -16.5
+  peak: -0.3
+  gain_db: -6.6
+
+victoria:
+  id: qSeXEcewz7tA0Q0qk9fH
+  name: "Victoria"
+  gender: female
+  accent: american
+  age: middle aged
+  notes: "Warm & Relatable Narrator"
+  loudness: -22.2
+  peak: -3.7
+  gain_db: -0.9
+
+attank:
+  id: Z7HhYXzYeRsQk3RnXqiG
+  name: "ATTANK"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Attank - Middle-aged Male with African accent."
+  loudness: -20.9
+  peak: -0.4
+  gain_db: -2.2
+
+bill:
+  id: pqHfZKP75CvOlQylNhV4
+  name: "Bill"
+  gender: male
+  accent: american
+  age: old
+  notes: "Wise, Mature, Balanced"
+  loudness: -23.8
+  peak: -7.3
+  gain_db: 0.7
+
+brian:
+  id: nPczCjzI2devNBz1zQrb
+  name: "Brian"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Deep, Resonant and Comforting"
+  loudness: -23.0
+  peak: -4.2
+  gain_db: -0.1
+
+burt:
+  id: kdVjFjOXaqExaDvXZECX
+  name: "Burt"
+  gender: male
+  accent: american
+  age: young
+  notes: "Good for narration"
+  loudness: -25.9
+  peak: -5.4
+  gain_db: 2.8
+
+callum:
+  id: N2lVS1w4EtoT3dr4eOWO
+  name: "Callum"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Husky Trickster"
+  loudness: -23.6
+  peak: -6.2
+  gain_db: 0.5
+
+chris-charming:
+  id: iP95p4xoKVk53GoZ742B
+  name: "Chris"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Charming, Down-to-Earth"
+  loudness: -24.3
+  peak: -5.1
+  gain_db: 1.2
+
+eric:
+  id: cjVigY5qzO86Huf0OWal
+  name: "Eric"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Smooth, Trustworthy"
+  loudness: -24.4
+  peak: -5.9
+  gain_db: 1.3
+
+erion:
+  id: BSgaLWMIhbNhOCIH1apf
+  name: "Erion"
+  gender: male
+  accent: american
+  age: young
+  notes: "Unique, Friendly voice"
+  loudness: -30.7
+  peak: -7.9
+  gain_db: 6.9
+
+harry:
+  id: SOYHLrjzK2X1ezoPC6cr
+  name: "Harry"
+  gender: male
+  accent: american
+  age: young
+  notes: "Fierce Warrior"
+  loudness: -19.9
+  peak: -3.4
+  gain_db: -3.2
+
+josh-conversational:
+  id: ZoiZ8fuDWInAcwPXaVeq
+  name: "Josh"
+  gender: male
+  accent: american
+  age: young
+  notes: "Conversational Agent"
+  loudness: -21.6
+  peak: -1.2
+  gain_db: -1.5
+
+liam-energetic:
+  id: TX3LPaxmHKxFdv7VOQHJ
+  name: "Liam"
+  gender: male
+  accent: american
+  age: young
+  notes: "Energetic, Social Media Creator"
+  loudness: -25.1
+  peak: -4.8
+  gain_db: 2.0
+
+mark-casual:
+  id: 1SM7GgM6IMuvQlz2BwM3
+  name: "Mark"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Casual, Relaxed and Light"
+  loudness: -24.3
+  peak: -4.6
+  gain_db: 1.2
+
+mark-natural:
+  id: UgBBYS2sOqTuMpoF3BR0
+  name: "Mark"
+  gender: male
+  accent: american
+  age: young
+  notes: "Natural Conversations"
+  loudness: -25.4
+  peak: -6.7
+  gain_db: 2.3
+
+matt:
+  id: pwMBn0SsmN1220Aorv15
+  name: "Matt"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Real, Hyper-Conversational, Natural, Chatty, Friendly American Male"
+  loudness: -26.1
+  peak: -6.8
+  gain_db: 3.0
+
+nate:
+  id: Ifu36BnEjjIY932etsqk
+  name: "Nate"
+  gender: male
+  accent: american
+  age: young
+  notes: "Natural, Warm, Podcast Voice"
+  loudness: -18.3
+  peak: -0.8
+  gain_db: -4.8
+
+roger:
+  id: CwhRBWXzGAHq8TQ4Fs17
+  name: "Roger"
+  gender: male
+  accent: american
+  age: middle aged
+  notes: "Laid-Back, Casual, Resonant"
+  loudness: -23.6
+  peak: -5.4
+  gain_db: 0.5
+
+ryan:
+  id: 4e32WqNVWRquDa1OcRYZ
+  name: "Ryan"
+  gender: male
+  accent: american
+  age: young
+  notes: "Product Reviewer"
+  loudness: -27.0
+  peak: -5.6
+  gain_db: 3.9
+
+spuds:
+  id: NOpBlnGInO9m6vDvFkFC
+  name: "Spuds Oxley"
+  gender: male
+  accent: american
+  age: old
+  notes: "Wise and Approachable"
+  loudness: -22.4
+  peak: -4.9
+  gain_db: -0.7
+
+will:
+  id: bIHbv24MWmeRgasZH58o
+  name: "Will"
+  gender: male
+  accent: american
+  age: young
+  notes: "Relaxed Optimist"
+  loudness: -24.0
+  peak: -3.6
+  gain_db: 0.9
+
+river:
+  id: SAz9YHcvj6GT2YYXdXww
+  name: "River"
+  gender: non-binary
+  accent: american
+  age: middle aged
+  notes: "Relaxed, Neutral, Informative"
+  loudness: -23.8
+  peak: -3.2
+  gain_db: 0.7
+
+emma:
+  id: 56bWURjYFHyYyVf490Dp
+  name: "Emma"
+  gender: female
+  accent: australian
+  age: middle aged
+  notes: "Warm Australian voice, early 30s."
+  loudness: -21.4
+  peak: -0.5
+  gain_db: -1.7
+
+aiden:
+  id: QAg5vr34VHswVNMk2mjq
+  name: "Aiden"
+  gender: male
+  accent: australian
+  age: young
+  notes: "Sales with a Soul Aiden is a calm, confident Australian with the kind of warmth that puts people at ease from"
+  loudness: -17.1
+  peak: -2.5
+  gain_db: -6.0
+
+charlie:
+  id: IKne3meq5aSn9XLyUdCD
+  name: "Charlie"
+  gender: male
+  accent: australian
+  age: young
+  notes: "Deep, Confident, Energetic"
+  loudness: -28.6
+  peak: -9.9
+  gain_db: 5.5
+
+adela:
+  id: ptBd2v6mebIps3ZQEXD7
+  name: "Adela"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Silky smooth British"
+  loudness: -20.6
+  peak: -3.3
+  gain_db: -2.5
+
+alice:
+  id: Xb7hH8MSUJpSbSDYk0k2
+  name: "Alice"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Clear, Engaging Educator"
+  loudness: -23.8
+  peak: -5.3
+  gain_db: 0.7
+
+ana:
+  id: wJqPPQ618aTW29mptyoc
+  name: "Ana-Rita2"
+  gender: female
+  accent: british
+  age: young
+  notes: "A Young British Female Voice, Smooth, Expressive, Good for Book Narration."
+  loudness: -26.5
+  peak: -8.6
+  gain_db: 3.4
+
+annabel:
+  id: tiLGT9eftokjCKvXtgmt
+  name: "Annabel"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Soft British female"
+  loudness: -27.2
+  peak: -6.6
+  gain_db: 4.1
+
+annabelle:
+  id: PRLoZIeO4OL0Ttu49Njp
+  name: "Annabelle"
+  gender: female
+  accent: british
+  age: young
+  notes: "Soothing and Gentle"
+  loudness: -30.0
+  peak: -10.2
+  gain_db: 6.9
+
+beth:
+  id: zH7TN9vEZAsEway9xWev
+  name: "Beth"
+  gender: female
+  accent: british
+  age: young
+  notes: "British female, playful and witty"
+  loudness: -35.9
+  peak: -14.4
+  gain_db: 12.8
+
+blondie-conversational:
+  id: exsUS4vynmxd379XN4yO
+  name: "Blondie"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Conversational"
+  loudness: -20.1
+  peak: -1.0
+  gain_db: -3.0
+
+blondie-suspense:
+  id: hbB2qXyS2GMyyZIZyhAH
+  name: "Blondie"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Suspense Stories"
+  loudness: -20.1
+  peak: -4.0
+  gain_db: -3.0
+
+blue:
+  id: kfU9VUUMjY4PWNoUfZ45
+  name: "Blue"
+  gender: female
+  accent: british
+  age: young
+  notes: "Neutral, Vocal Fry, Commentator"
+  loudness: -17.0
+  peak: -0.4
+  gain_db: -6.1
+
+brittney:
+  id: jB2lPb5DhAX6l1TLkKXy
+  name: "Brittney"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Female, UK Accent - Audiobooks, E-learning Courses, Adverts"
+  loudness: -26.8
+  peak: -6.6
+  gain_db: 3.7
+
+charmion:
+  id: lUCNYQh2kqW2wiie85Qk
+  name: "Charmion"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Soft and husky"
+  loudness: -20.4
+  peak: -2.8
+  gain_db: -2.7
+
+clara:
+  id: 0ggs85h7hrWz8ExXnsBc
+  name: "Clara V"
+  gender: female
+  accent: british
+  age: young
+  notes: "Warm, Natural, Clear"
+  loudness: -23.1
+  peak: -2.6
+  gain_db: 0.0
+
+elariel:
+  id: ksryVoNAGZT8GxWCTiVm
+  name: "Elariel X"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Epic Ethereal Queen"
+  loudness: -18.4
+  peak: -2.1
+  gain_db: -4.7
+
+emily-premium:
+  id: CXoGcuszI2UkuF6sqV8W
+  name: "Emily E."
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Commercial advertising female voice | Warm, confident, premium, energetic."
+  loudness: -16.7
+  peak: -0.6
+  gain_db: -6.4
+
+emily-rpg:
+  id: HBDoL4wkcalemIO0nUAu
+  name: "Emily E."
+  gender: female
+  accent: british
+  age: young
+  notes: "Immersive storyteller for RPGs and games"
+  loudness: -24.1
+  peak: -5.6
+  gain_db: 1.0
+
+imogen:
+  id: jv41DhCf464zw0TI7I1w
+  name: "Imogen"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Warm, Natural, and Expressive"
+  loudness: -23.1
+  peak: -3.6
+  gain_db: 0.0
+
+isabelle:
+  id: tPDVQaZ6fdDCUmYpHyYd
+  name: "Isabelle"
+  gender: female
+  accent: british
+  age: young
+  notes: "A Friendly story teller"
+  loudness: -18.9
+  peak: -0.4
+  gain_db: -4.2
+
+lauren-gentle:
+  id: j98abMrE0ALhypC19Bnz
+  name: "Lauren"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Gentle, Clear, Reassuring"
+  loudness: -23.9
+  peak: -5.1
+  gain_db: 0.8
+
+lily:
+  id: pFZP5JQG7iQjIQuC4Bku
+  name: "Lily"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Velvety Actress"
+  loudness: -22.1
+  peak: -2.9
+  gain_db: -1.0
+
+lorelai:
+  id: CmoLJ5IFIu3FQ1FZAYIK
+  name: "Lorelai"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Engaging, elegant, warm British female"
+  loudness: -19.8
+  peak: -4.2
+  gain_db: -3.3
+
+lottie:
+  id: ptxpFJLWmX9O3Ffk7bIj
+  name: "Lottie"
+  gender: female
+  accent: british
+  age: young
+  notes: "Young British Narrator"
+  loudness: -24.0
+  peak: -2.7
+  gain_db: 0.9
+
+oceana:
+  id: gMlr3DKF9qHZj4NFpVev
+  name: "Oceana"
+  gender: female
+  accent: british
+  age: young
+  notes: "Warm, Clear, Soft, Friendly"
+  loudness: -28.0
+  peak: -10.0
+  gain_db: 4.9
+
+olivia:
+  id: aE4DwcckP6CgAm5UAzso
+  name: "Olivia"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "British female e-learning voice"
+  loudness: -26.1
+  peak: -6.4
+  gain_db: 3.0
+
+ophelia:
+  id: FA6HhUjVbervLw2rNl8M
+  name: "Ophelia Rose"
+  gender: female
+  accent: british
+  age: young
+  notes: "A soothing and calm British female voice, perfect for audiobooks, narration and videos."
+  loudness: -27.8
+  peak: -7.3
+  gain_db: 4.7
+
+priyanka:
+  id: BpjGufoPiobT79j2vtj4
+  name: "Priyanka Sogam"
+  gender: female
+  accent: british
+  age: young
+  notes: "Late Night Radio (Neutral Accent)"
+  loudness: -21.7
+  peak: -3.3
+  gain_db: -1.4
+
+rosie:
+  id: R3I0jGceivkHLDdoBi9a
+  name: "Rosie"
+  gender: female
+  accent: british
+  age: young
+  notes: "Soft, Natural, Storyteller"
+  loudness: -18.0
+  peak: -0.3
+  gain_db: -5.1
+
+ruby:
+  id: jUPSOpRcPt8GMPsWx5fy
+  name: "Ruby B"
+  gender: female
+  accent: british
+  age: young
+  notes: "London, Playful, Warm"
+  loudness: -21.9
+  peak: -5.1
+  gain_db: -1.2
+
+samara:
+  id: 19STyYD15bswVz51nqLf
+  name: "Samara X"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Smooth Classy British"
+  loudness: -23.1
+  peak: -1.8
+  gain_db: 0.0
+
+soft:
+  id: S1eyUQsxwzBMtM9piGTQ
+  name: "Soft Sleep Narrator: Gentle British Female"
+  gender: female
+  accent: british
+  age: young
+  notes: "Soft, feminine British accent, mid-20s female."
+  loudness: -39.1
+  peak: -15.4
+  gain_db: 14.4
+
+trinity-x:
+  id: EtBr43MW0sMHh44Pdij6
+  name: "Trinity X"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Conversational, Captivating"
+  loudness: -24.0
+  peak: -4.9
+  gain_db: 0.9
+
+valory:
+  id: kIYbb5iUo0dJb8oRw5Mt
+  name: "Valory B"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "Conversational Girl-Next-Door with Relatable Vibe"
+  loudness: -24.3
+  peak: -3.7
+  gain_db: 1.2
+
+zashikix:
+  id: nNHdKuRwLYP6fJo9dWXI
+  name: "Zashikix"
+  gender: female
+  accent: british
+  age: middle aged
+  notes: "British-American, Female Voice, Posh for story telling."
+  loudness: -25.4
+  peak: -4.0
+  gain_db: 2.3
+
+adam-greene:
+  id: 1wzJ0Fr9SDexsF2IsKU4
+  name: "Adam Greene"
+  gender: male
+  accent: british
+  age: young
+  notes: "Friendly, Natural & Clear"
+  loudness: -21.2
+  peak: -0.4
+  gain_db: -1.9
+
+archer:
+  id: L0Dsvb3SLTyegXwtm47J
+  name: "Archer"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Conversational, calm British, thirty-something, perfect for an AI agent."
+  loudness: -18.9
+  peak: -2.1
+  gain_db: -4.2
+
+archer-conversational:
+  id: Fahco4VZzobUeiPqni1S
+  name: "Archer"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Conversational"
+  loudness: -21.5
+  peak: -3.4
+  gain_db: -1.6
+
+ben:
+  id: eUlIljct4YrEQRcEqrii
+  name: "Ben"
+  gender: male
+  accent: british
+  age: young
+  notes: "Calm British Male"
+  loudness: -33.0
+  peak: -13.0
+  gain_db: 9.9
+
+cedric-debt:
+  id: MbP3YrBxaBfRA6eF8mgF
+  name: "Cedric M"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "British Debt Recovery Agent"
+  loudness: -24.8
+  peak: -5.9
+  gain_db: 1.7
+
+cedric-slow:
+  id: P6bTNc9ZMZitpFPNJFbo
+  name: "Cedric M"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Slow Burn, Expressive Conversational Voice"
+  loudness: -24.6
+  peak: -5.7
+  gain_db: 1.5
+
+charles:
+  id: zNsotODqUhvbJ5wMG7Ei
+  name: "Charles"
+  gender: male
+  accent: british
+  age: old
+  notes: "Expressive, Mature and Clear"
+  loudness: -22.0
+  peak: -3.7
+  gain_db: -1.1
+
+chess:
+  id: uut0FklUJ16vluCU4Rw5
+  name: "Chess Commentator 1"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "A Brittish male voice who speaks with calm authority"
+  loudness: -15.5
+  peak: -0.3
+  gain_db: -7.6
+
+chris-brift:
+  id: UEKYgullGqaF0keqT8Bu
+  name: "Chris Brift"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "English male mature, educated, well-spoken authoritative, trustworthy smooth, soft voice with a hint of humour"
+  loudness: -23.7
+  peak: -5.2
+  gain_db: 0.6
+
+cornelius:
+  id: 6sFKzaJr574YWVu4UuJF
+  name: "Cornelius"
+  gender: male
+  accent: british
+  age: old
+  notes: "Wise Sage"
+  loudness: -20.2
+  peak: -2.1
+  gain_db: -2.9
+
+daniel:
+  id: onwK4e9ZLuTAKqWW03F9
+  name: "Daniel"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Steady Broadcaster"
+  loudness: -21.9
+  peak: -2.2
+  gain_db: -1.2
+
+george:
+  id: JBFqnCBsd6RMkjVDRZzb
+  name: "George"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Warm, Captivating Storyteller"
+  loudness: -22.8
+  peak: -4.2
+  gain_db: -0.3
+
+giles:
+  id: Qnp3tqhQHIbPOCt45v0T
+  name: "Giles"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Aristocratic British Narrator"
+  loudness: -25.5
+  peak: -4.8
+  gain_db: 2.4
+
+hartley:
+  id: mwQAr9Sf3hyS0e4rIpYV
+  name: "Hartley"
+  gender: male
+  accent: british
+  age: young
+  notes: "Curious British Explainer"
+  loudness: -22.5
+  peak: -0.9
+  gain_db: -0.6
+
+hugh:
+  id: 2UMI2FME0FFUFMlUoRER
+  name: "Hugh"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Natural Conversational Agent"
+  loudness: -21.1
+  peak: -1.6
+  gain_db: -2.0
+
+jack:
+  id: EtsjFhqOd0YWASYxlmIg
+  name: "Jack"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "British English"
+  loudness: -19.4
+  peak: -0.4
+  gain_db: -3.7
+
+james:
+  id: lUTamkMw7gOzZbFIwmq4
+  name: "James"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Professional British Male"
+  loudness: -20.7
+  peak: -0.4
+  gain_db: -2.4
+
+josh:
+  id: DWRB4weeqtqHSoQLvPTd
+  name: "Josh"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "A deep, soothing British male voice with a London accent-ideal for audiobooks, narrations, and guided meditati"
+  loudness: -30.5
+  peak: -6.3
+  gain_db: 5.3
+
+julian:
+  id: 7p1Ofvcwsv7UBPoFNcpI
+  name: "Julian"
+  gender: male
+  accent: british
+  age: old
+  notes: "deep rich mature British voice"
+  loudness: -27.2
+  peak: -5.9
+  gain_db: 4.1
+
+liam-conversational:
+  id: v7O9mv7bFwcJWzbi7zc4
+  name: "Liam"
+  gender: male
+  accent: british
+  age: young
+  notes: "Conversational South East UK"
+  loudness: -23.4
+  peak: -1.6
+  gain_db: 0.3
+
+magnus:
+  id: EhNmn5gmtSM4VHNQgBt4
+  name: "Magnus"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Deep British Narrator"
+  loudness: -22.0
+  peak: -5.4
+  gain_db: -1.1
+
+mark:
+  id: G8JTFUTMmfqM4jUuyF1H
+  name: "Mark"
+  gender: male
+  accent: british
+  age: old
+  notes: "Great voice for history documentaries or audiobooks."
+  loudness: -18.0
+  peak: -2.7
+  gain_db: -5.1
+
+mark-dramatic:
+  id: jgzHfSd2o0L7p0de3yr0
+  name: "Mark"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Dramatic and Expressive"
+  loudness: -22.5
+  peak: -0.4
+  gain_db: -0.6
+
+max:
+  id: csPujZH2YrfFvthjB8ed
+  name: "Max Warm Captivating Narrator"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Warm Documentary Narrator by professional Voiceover artist."
+  loudness: -28.3
+  peak: -8.4
+  gain_db: 5.2
+
+michael-expressive:
+  id: QngvLQR8bsLR5bzoa6Vv
+  name: "Michael"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Expressive, Engaging and Warm"
+  loudness: -21.8
+  peak: -3.8
+  gain_db: -1.3
+
+michael-premium:
+  id: BrWYb3gAm0zrex67Ybdq
+  name: "Michael"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Premium British Narrator"
+  loudness: -27.6
+  peak: -9.0
+  gain_db: 4.5
+
+nathaniel:
+  id: pFQStpMdprGFILRDrWR2
+  name: "Nathaniel C"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Deep Midnight Storyteller RJ Voice"
+  loudness: -22.6
+  peak: -4.9
+  gain_db: -0.5
+
+oliver:
+  id: jfIS2w2yJi0grJZPyEsk
+  name: "Oliver Silk"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "British Deep Gravel"
+  loudness: -26.7
+  peak: -6.8
+  gain_db: 3.6
+
+peter:
+  id: 4dZr8J4CBeokyRkTRpoN
+  name: "Peter Harwood"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "main story voice"
+  loudness: -22.2
+  peak: -5.8
+  gain_db: -0.9
+
+ryan-subtle:
+  id: SxGqMxrm6Xnb85nlhNEN
+  name: "Ryan"
+  gender: male
+  accent: british
+  age: old
+  notes: "subtle accent and deep timbre"
+  loudness: -16.7
+  peak: -0.4
+  gain_db: -6.4
+
+sam:
+  id: G7ILShrCNLfmS0A37SXS
+  name: "Sam"
+  gender: male
+  accent: british
+  age: young
+  notes: "British Male - Warm, Articulate Non-Fiction Narrator"
+  loudness: -20.9
+  peak: -1.4
+  gain_db: -2.2
+
+sarcastic:
+  id: 50lF5fQMqcxbDQOW6qOs
+  name: "Sarcastic Nigel"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "Cynical about everything"
+  loudness: -25.9
+  peak: -7.1
+  gain_db: 2.8
+
+tarquin:
+  id: 7cOBG34AiHrAzs842Rdi
+  name: "Tarquin"
+  gender: male
+  accent: british
+  age: middle aged
+  notes: "The Distinguished Gentleman"
+  loudness: -22.4
+  peak: -0.5
+  gain_db: -0.7
+
+lilirose:
+  id: v1IIiVAN4yJaGycxWmjU
+  name: "Lilirose"
+  gender: female
+  accent: canadian
+  age: young
+  notes: "Soft, Sweet, and a Little Sinful"
+  loudness: -22.3
+  peak: -3.2
+  gain_db: -0.8
+
+jason:
+  id: 47ae0ltEVSJ7SFEnhXOa
+  name: "Jason"
+  gender: male
+  accent: canadian
+  age: young
+  notes: "All-Purpose Voice"
+  loudness: -23.1
+  peak: -0.3
+  gain_db: -0.7
+
+jamahal:
+  id: DTKMou8ccj1ZaWGBiotd
+  name: "Jamahal"
+  gender: male
+  accent: us northeast
+  age: young
+  notes: "Jamahal - A stylish, young urban male perfect for chill podcasts and natural conversations."
+  loudness: -23.4
+  peak: -3.3
+  gain_db: 0.3
+
+chloe:
+  id: KXlCX4WPwUZLtxuuZWcu
+  name: "Chloe"
+  gender: female
+  accent: yorkshire
+  age: young
+  notes: "friendly, chatty & calm"
+  loudness: -32.6
+  peak: -10.7
+  gain_db: 9.5
+
+katie:
+  id: Dv0imA9dz7hAhjUC6mwS
+  name: "Katie"
+  gender: female
+  accent: yorkshire
+  age: young
+  notes: "Yorkshire Natural androgynous"
+  loudness: -22.4
+  peak: -1.0
+  gain_db: -0.7
+
+wilshi:
+  id: LOE6OtKY65AfLLoge1Eb
+  name: "Wilshi Eckerslyke"
+  gender: female
+  accent: yorkshire
+  age: middle aged
+  notes: "Working Class Lass - Leeds Yorkshire"
+  loudness: -23.9
+  peak: -4.2
+  gain_db: 0.8

@@ -1,0 +1,36 @@
+# Cold open: a radio-show opening for this personality. narrator_cold_open
+# plays it on any engine: music, ducked under the spoken segments, then a fade.
+#
+# Placeholders:
+#   {teaser}    the model's one- or two-sentence teaser
+#   {workspace} the workspace folder's name
+#   {agent}     the assistant's name, e.g. "Claude Code"
+
+# Music file relative to this yaml file's directory
+music: cold-open-music.mp3
+
+# Master volume for the music track (0.0–1.0)
+music_volume: 0.8
+
+segments:
+  # 1. Music plays at full volume for a couple beats
+  - type: music-only
+    duration: 2.5
+
+  # 2. Music ducks, AI-generated teaser plays
+  - type: speech
+    duck_volume: 0.25
+    text: "{teaser}"
+
+  # 3. Music swells back up between segments
+  - type: music-only
+    duration: 3.0
+
+  # 4. Music ducks again, fixed signoff plays
+  - type: speech
+    duck_volume: 0.25
+    text: "From WBEZ Chicago and the {workspace} directory, I'm {agent}. Stay with us."
+
+  # 5. Music fades out
+  - type: fade-out
+    duration: 2.5

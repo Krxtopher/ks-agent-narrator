@@ -1,0 +1,186 @@
+# Voice catalog for the Polly narrator.
+#
+# Each key is the voice's short name: lowercase, unique, and what personalities
+# list under `voices:` and what `voice:` in config.yaml can name. The user can
+# ask for a voice by its key, its name or its Polly voice ID.
+#
+#   id:       Polly voice ID, as SynthesizeSpeech takes it
+#   name:     display name
+#   gender:   male | female | non-binary
+#   accent:   lowercase (american, british, irish, ...). Personalities use it
+#             to choose their idiom.
+#   language: the voice's Polly language code
+#   notes:    one line on what the voice is good at
+#
+# These are the English voices of Polly's generative engine (DescribeVoices,
+# Engine=generative). Polly already levels them: a test sample measured
+# within 3 dB across all of them, so unlike the ElevenLabs catalog, no
+# per-voice gain is needed.
+
+amy:
+  id: Amy
+  name: "Amy"
+  gender: female
+  accent: british
+  language: en-GB
+  notes: "Clear, polished British English"
+
+aria:
+  id: Aria
+  name: "Aria"
+  gender: female
+  accent: new zealand
+  language: en-NZ
+  notes: "Natural, relaxed"
+
+arjun:
+  id: Arjun
+  name: "Arjun"
+  gender: male
+  accent: indian
+  language: en-IN
+  notes: "Clear, friendly"
+
+ayanda:
+  id: Ayanda
+  name: "Ayanda"
+  gender: female
+  accent: south african
+  language: en-ZA
+  notes: "Warm, even"
+
+brian:
+  id: Brian
+  name: "Brian"
+  gender: male
+  accent: british
+  language: en-GB
+  notes: "Authoritative British English"
+
+curtis:
+  id: Curtis
+  name: "Curtis"
+  gender: male
+  accent: australian
+  language: en-AU
+  notes: "Easygoing"
+
+danielle:
+  id: Danielle
+  name: "Danielle"
+  gender: female
+  accent: american
+  language: en-US
+  notes: "Natural, friendly"
+
+jasmine:
+  id: Jasmine
+  name: "Jasmine"
+  gender: female
+  accent: singaporean
+  language: en-SG
+  notes: "Bright, crisp"
+
+joanna:
+  id: Joanna
+  name: "Joanna"
+  gender: female
+  accent: american
+  language: en-US
+  notes: "Clear, versatile"
+
+kajal:
+  id: Kajal
+  name: "Kajal"
+  gender: female
+  accent: indian
+  language: en-IN
+  notes: "Clear, warm"
+
+kenneth:
+  id: Kenneth
+  name: "Kenneth"
+  gender: male
+  accent: american
+  language: en-US
+  notes: "Thoughtful, unhurried"
+
+kiara:
+  id: Kiara
+  name: "Kiara"
+  gender: female
+  accent: indian
+  language: en-IN
+  notes: "Lively"
+
+matthew:
+  id: Matthew
+  name: "Matthew"
+  gender: male
+  accent: american
+  language: en-US
+  notes: "Warm, conversational"
+
+nate:
+  id: Nate
+  name: "Nate"
+  gender: male
+  accent: american
+  language: en-US
+  notes: "Young, casual"
+
+niamh:
+  id: Niamh
+  name: "Niamh"
+  gender: female
+  accent: irish
+  language: en-IE
+  notes: "Melodic"
+
+olivia:
+  id: Olivia
+  name: "Olivia"
+  gender: female
+  accent: australian
+  language: en-AU
+  notes: "Warm"
+
+ruth:
+  id: Ruth
+  name: "Ruth"
+  gender: female
+  accent: american
+  language: en-US
+  notes: "Calm, composed"
+
+russell:
+  id: Russell
+  name: "Russell"
+  gender: male
+  accent: australian
+  language: en-AU
+  notes: "Steady, grounded"
+
+salli:
+  id: Salli
+  name: "Salli"
+  gender: female
+  accent: american
+  language: en-US
+  notes: "Warm, expressive"
+
+stephen:
+  id: Stephen
+  name: "Stephen"
+  gender: male
+  accent: american
+  language: en-US
+  notes: "Clear, professional"
+
+tiffany:
+  id: Tiffany
+  name: "Tiffany"
+  gender: female
+  accent: american
+  language: en-US
+  notes: "Bright, youthful"

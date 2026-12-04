@@ -1,0 +1,4 @@
+# The voices each session draws from, per engine: "all" or a list of catalog keys.
+# "default" covers engines not named. The user's own voices always join the draw.
+elevenlabs: [ryan]
+default: all

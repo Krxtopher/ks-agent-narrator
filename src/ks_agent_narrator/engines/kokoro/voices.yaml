@@ -1,0 +1,294 @@
+# Voice catalog for the Kokoro narrator.
+#
+# Each key is the voice's Kokoro voice ID, which personalities list under
+# `voices:` and `voice:` in config.yaml can name. The user can also ask for a
+# voice by its name ("switch to Emma").
+#
+#   id:      Kokoro voice ID: {accent}{gender}_{name}, where a = American,
+#            b = British, f = female, m = male. The accent letter also sets the
+#            pronunciation (b voices are phonemized as en-gb).
+#   name:    display name
+#   gender:  male | female
+#   accent:  american | british. Personalities use it to choose their idiom.
+#   grade:   the voice's quality grade from the Kokoro model card (A best)
+#   notes:   one line on what the voice is good at
+#   loudness, peak, gain_db: measured once for each voice (integrated LUFS and
+#            peak in dBFS, via ffmpeg's ebur128 filter, of the same 25-word
+#            sample at speed 1.0). gain_db brings each voice to the catalog's
+#            median (-21.4 LUFS) without pushing its peak past -1 dBFS, and
+#            is applied at playback so every voice sounds about equally loud.
+#
+# These are the English voices in voices-v1.0.bin, minus am_adam (graded F+)
+# and am_santa (a novelty voice). Any other voice in the file still works
+# with narrator_set_voice or `ks-agent-narrate say --voice`, at its natural level.
+
+af_alloy:
+  id: af_alloy
+  name: "Alloy"
+  gender: female
+  accent: american
+  grade: "C"
+  loudness: -22.8
+  peak: -2.2
+  gain_db: 1.2
+
+af_aoede:
+  id: af_aoede
+  name: "Aoede"
+  gender: female
+  accent: american
+  grade: "C+"
+  loudness: -17.9
+  peak: -1.2
+  gain_db: -3.5
+
+af_bella:
+  id: af_bella
+  name: "Bella"
+  gender: female
+  accent: american
+  grade: "A-"
+  notes: "Clear, friendly"
+  loudness: -20.5
+  peak: -3.4
+  gain_db: -0.9
+
+af_heart:
+  id: af_heart
+  name: "Heart"
+  gender: female
+  accent: american
+  grade: "A"
+  notes: "Warm, expressive; Kokoro's best-rated voice"
+  loudness: -21.9
+  peak: -4.3
+  gain_db: 0.5
+
+af_jessica:
+  id: af_jessica
+  name: "Jessica"
+  gender: female
+  accent: american
+  grade: "D"
+  loudness: -22.0
+  peak: -2.2
+  gain_db: 0.6
+
+af_kore:
+  id: af_kore
+  name: "Kore"
+  gender: female
+  accent: american
+  grade: "C+"
+  loudness: -18.4
+  peak: -3.4
+  gain_db: -3.0
+
+af_nicole:
+  id: af_nicole
+  name: "Nicole"
+  gender: female
+  accent: american
+  grade: "B-"
+  notes: "Smooth, close-miked"
+  loudness: -21.2
+  peak: -1.2
+  gain_db: -0.2
+
+af_nova:
+  id: af_nova
+  name: "Nova"
+  gender: female
+  accent: american
+  grade: "C"
+  loudness: -27.0
+  peak: -8.5
+  gain_db: 5.6
+
+af_river:
+  id: af_river
+  name: "River"
+  gender: female
+  accent: american
+  grade: "D"
+  loudness: -21.6
+  peak: -2.0
+  gain_db: 0.2
+
+af_sarah:
+  id: af_sarah
+  name: "Sarah"
+  gender: female
+  accent: american
+  grade: "C+"
+  notes: "Warm, conversational"
+  loudness: -20.5
+  peak: -0.9
+  gain_db: -0.9
+
+af_sky:
+  id: af_sky
+  name: "Sky"
+  gender: female
+  accent: american
+  grade: "C-"
+  notes: "Light, upbeat"
+  loudness: -24.1
+  peak: -3.8
+  gain_db: 2.7
+
+am_echo:
+  id: am_echo
+  name: "Echo"
+  gender: male
+  accent: american
+  grade: "D"
+  notes: "Calm"
+  loudness: -22.9
+  peak: -5.1
+  gain_db: 1.5
+
+am_eric:
+  id: am_eric
+  name: "Eric"
+  gender: male
+  accent: american
+  grade: "D"
+  notes: "Deeper tone"
+  loudness: -21.5
+  peak: -5.5
+  gain_db: 0.1
+
+am_fenrir:
+  id: am_fenrir
+  name: "Fenrir"
+  gender: male
+  accent: american
+  grade: "C+"
+  loudness: -19.0
+  peak: -0.3
+  gain_db: -2.4
+
+am_liam:
+  id: am_liam
+  name: "Liam"
+  gender: male
+  accent: american
+  grade: "D"
+  loudness: -21.5
+  peak: -2.3
+  gain_db: 0.1
+
+am_michael:
+  id: am_michael
+  name: "Michael"
+  gender: male
+  accent: american
+  grade: "C+"
+  loudness: -23.8
+  peak: -1.5
+  gain_db: 0.5
+
+am_onyx:
+  id: am_onyx
+  name: "Onyx"
+  gender: male
+  accent: american
+  grade: "D"
+  loudness: -24.1
+  peak: -4.9
+  gain_db: 2.7
+
+am_puck:
+  id: am_puck
+  name: "Puck"
+  gender: male
+  accent: american
+  grade: "C+"
+  loudness: -19.0
+  peak: -0.0
+  gain_db: -2.4
+
+bf_alice:
+  id: bf_alice
+  name: "Alice"
+  gender: female
+  accent: british
+  grade: "D"
+  loudness: -20.6
+  peak: -0.7
+  gain_db: -0.8
+
+bf_emma:
+  id: bf_emma
+  name: "Emma"
+  gender: female
+  accent: british
+  grade: "B-"
+  notes: "Polished British English"
+  loudness: -19.9
+  peak: -0.8
+  gain_db: -1.5
+
+bf_isabella:
+  id: bf_isabella
+  name: "Isabella"
+  gender: female
+  accent: british
+  grade: "C"
+  loudness: -17.7
+  peak: -0.3
+  gain_db: -3.7
+
+bf_lily:
+  id: bf_lily
+  name: "Lily"
+  gender: female
+  accent: british
+  grade: "D"
+  loudness: -21.4
+  peak: -2.5
+  gain_db: 0.0
+
+bm_daniel:
+  id: bm_daniel
+  name: "Daniel"
+  gender: male
+  accent: british
+  grade: "D"
+  notes: "Warm, natural"
+  loudness: -21.1
+  peak: -3.8
+  gain_db: -0.3
+
+bm_fable:
+  id: bm_fable
+  name: "Fable"
+  gender: male
+  accent: british
+  grade: "C"
+  notes: "Storyteller"
+  loudness: -22.9
+  peak: -2.0
+  gain_db: 1.0
+
+bm_george:
+  id: bm_george
+  name: "George"
+  gender: male
+  accent: british
+  grade: "C"
+  notes: "Measured, mature"
+  loudness: -21.4
+  peak: -5.0
+  gain_db: 0.0
+
+bm_lewis:
+  id: bm_lewis
+  name: "Lewis"
+  gender: male
+  accent: british
+  grade: "D+"
+  loudness: -23.2
+  peak: -3.6
+  gain_db: 1.8

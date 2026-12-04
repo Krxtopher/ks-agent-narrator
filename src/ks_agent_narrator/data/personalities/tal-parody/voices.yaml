@@ -1,0 +1,5 @@
+# The voices each session draws from, per engine: "all" or a list of catalog keys.
+# "default" covers engines not named. The user's own voices always join the draw.
+elevenlabs: [mark-casual, chris-charming, nate, matt, roger]
+polly: [kenneth, matthew, stephen, ruth, danielle, joanna]
+kokoro: [am_michael, am_echo, am_puck, af_heart, af_bella]
